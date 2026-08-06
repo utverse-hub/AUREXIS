@@ -1,12 +1,17 @@
 "use client";
 
-import Starfield from "./Starfield";
+import CinematicCamera from "./CinematicCamera";
+
+import MilkyWay from "../galaxy/MilkyWay";
+
 import Sun from "../celestial/Sun";
 
 export default function SceneManager() {
   return (
     <>
-      <Starfield />
+      <CinematicCamera />
+
+      <MilkyWay />
 
       <Sun />
     </>

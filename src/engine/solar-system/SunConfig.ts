@@ -3,7 +3,11 @@ export const SUN_CONFIG = {
 
   color: "#FDB813",
 
-  glowIntensity: 4,
+  lightIntensity: 12,
 
-  lightIntensity: 8,
+  glowOpacity: 0.28,
+
+  glowScale: 1.45,
+
+  rotationSpeed: 0.12,
 };

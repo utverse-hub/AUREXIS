@@ -13,25 +13,33 @@ export default function Sun() {
   useFrame((_, delta) => {
     if (!sunRef.current) return;
 
-    // Slow cinematic rotation
-    sunRef.current.rotation.y += delta * 0.12;
+    sunRef.current.rotation.y += delta * SUN_CONFIG.rotationSpeed;
   });
 
   return (
     <>
+      {/* Sun Light */}
       <pointLight
         position={[0, 0, 0]}
         intensity={SUN_CONFIG.lightIntensity}
         color={SUN_CONFIG.color}
+        distance={300}
       />
 
-      {/* Glow Layer */}
-      <Sphere args={[SUN_CONFIG.radius * 1.25, 64, 64]}>
+      {/* Outer Glow */}
+      <Sphere
+        args={[
+          SUN_CONFIG.radius * SUN_CONFIG.glowScale,
+          64,
+          64,
+        ]}
+      >
         <meshBasicMaterial
           color={SUN_CONFIG.color}
           transparent
-          opacity={0.15}
+          opacity={SUN_CONFIG.glowOpacity}
           side={THREE.BackSide}
+          depthWrite={false}
         />
       </Sphere>
 
