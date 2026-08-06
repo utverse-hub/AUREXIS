@@ -1,9 +1,9 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { Bloom, EffectComposer } from "@react-three/postprocessing";
 
-import Starfield from "./Starfield";
+import SceneManager from "./SceneManager";
 
 export default function SpaceCanvas() {
   return (
@@ -21,7 +21,7 @@ export default function SpaceCanvas() {
 
       <ambientLight intensity={0.3} />
 
-      <Starfield />
+      <SceneManager />
 
       <EffectComposer>
         <Bloom
