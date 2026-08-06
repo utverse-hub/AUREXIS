@@ -1,9 +1,18 @@
+"use client";
+
+import { useEffect } from "react";
+
+import SpaceCanvas from "@/components/scene/SpaceCanvas";
+import { Engine } from "@/engine/core/Engine";
+
 export default function Home() {
+  useEffect(() => {
+    Engine.start();
+  }, []);
+
   return (
-    <main className="flex h-screen w-screen items-center justify-center bg-black text-white">
-      <h1 className="text-5xl font-bold tracking-[0.4em]">
-        AUREXIS
-      </h1>
+    <main className="w-screen h-screen">
+      <SpaceCanvas />
     </main>
   );
 }
